@@ -1,0 +1,3 @@
+Checked exceptions: compile-time enforcement, runtime occurrence
+
+Unchecked exceptions: no compile-time enforcement, runtime occurrence

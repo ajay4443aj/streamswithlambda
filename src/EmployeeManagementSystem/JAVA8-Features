@@ -1,0 +1,173 @@
+1. Lambda Expressions
+
+Introduced to bring functional programming style into Java.
+
+Syntax for writing anonymous functions (functions without a name).
+
+Why needed?
+Before Java 8, you had to use anonymous inner classes for small behaviors → verbose & boilerplate code.
+
+Example:
+
+List<String> names = Arrays.asList("Ajay", "Sam", "Raj");
+names.forEach(name -> System.out.println(name)); // Lambda
+
+2. Functional Interfaces
+
+An interface with only one abstract method.
+
+Annotated with @FunctionalInterface.
+
+Used as target for lambdas & method references.
+
+Examples: Runnable, Callable, Comparator, Predicate, Function, Consumer, Supplier.
+
+Example:
+
+@FunctionalInterface
+interface MyFunc {
+    void sayHello(String name);
+}
+
+MyFunc f = n -> System.out.println("Hello " + n);
+f.sayHello("Ajay");
+
+3. Method References
+
+Shorthand for calling existing methods using :: operator.
+
+Types:
+
+Static method reference → ClassName::staticMethod
+
+Instance method reference → obj::instanceMethod
+
+Constructor reference → ClassName::new
+
+Example:
+
+List<Integer> nums = Arrays.asList(1,2,3);
+nums.forEach(System.out::println); // method reference
+
+4. Streams API
+
+A huge addition in Java 8.
+
+Provides a declarative way to process collections/arrays (map, filter, reduce).
+
+Supports functional programming + internal iteration (instead of for loops).
+
+Why needed?
+Earlier you had to write long loops, now you can do in 1–2 lines.
+
+Example:
+
+List<String> names = Arrays.asList("Ajay", "Sam", "Raj", "Anu");
+List<String> result = names.stream()
+                           .filter(n -> n.startsWith("A"))
+                           .map(String::toUpperCase)
+                           .toList();
+
+5. Default Methods in Interfaces
+
+You can provide a method body inside an interface using default keyword.
+
+Why needed?
+To add new methods to interfaces without breaking existing implementations.
+
+Example:
+
+interface Vehicle {
+    void drive();
+    default void horn() {
+        System.out.println("Beep beep!");
+    }
+}
+
+6. Static Methods in Interfaces
+
+Interfaces can also have static methods with body.
+
+Example:
+
+interface MathUtils {
+    static int add(int a, int b) { return a+b; }
+}
+System.out.println(MathUtils.add(5, 3));
+
+7. Optional Class
+
+A container object which may or may not contain a value.
+
+Prevents NullPointerException.
+
+Example:
+
+Optional<String> opt = Optional.of("Ajay");
+opt.ifPresent(System.out::println);
+
+8. New Date and Time API (java.time package)
+
+Better replacement for old java.util.Date & Calendar.
+
+Immutable, thread-safe.
+
+Classes: LocalDate, LocalTime, LocalDateTime, ZonedDateTime, Period, Duration.
+
+Example:
+
+LocalDate today = LocalDate.now();
+LocalDate bday = LocalDate.of(1995, 5, 20);
+Period age = Period.between(bday, today);
+System.out.println("Age: " + age.getYears());
+
+9. Nashorn JavaScript Engine
+
+Java 8 introduced Nashorn, a JS engine to run JavaScript inside Java applications.
+
+Example:
+
+ScriptEngine engine = new ScriptEngineManager().getEngineByName("nashorn");
+engine.eval("print('Hello from JS')");
+
+10. CompletableFuture & Concurrency Enhancements
+
+Asynchronous programming made easier.
+
+Provides methods like thenApply, thenAccept, thenCombine.
+
+Example:
+
+CompletableFuture.supplyAsync(() -> "Hello")
+                 .thenApply(str -> str + " World")
+                 .thenAccept(System.out::println);
+
+11. Collectors API (with Streams)
+
+Collect results into List, Set, Map, groupingBy, partitioningBy.
+
+Example:
+
+Map<Integer, List<String>> groupByLength =
+    Stream.of("Ajay","Anu","Raj")
+          .collect(Collectors.groupingBy(String::length));
+
+12. Parallel Streams
+
+Process large data in parallel using multiple CPU cores.
+
+Just use .parallelStream() instead of .stream().
+
+Example:
+
+List<Integer> nums = IntStream.range(1, 100).boxed().toList();
+nums.parallelStream().forEach(System.out::println);
+
+13. New Base64 Encoding/Decoding API
+
+Built-in utility for Base64 encoding/decoding.
+
+Example:
+
+String encoded = Base64.getEncoder().encodeToString("Ajay".getBytes());
+String decoded = new String(Base64.getDecoder().decode(encoded));

@@ -1,0 +1,71 @@
+java 17
+
+✅ Solution: Sealed Classes
+
+A sealed class gives you control over inheritance.
+
+You specify exactly which classes are allowed to extend/implement it, using permits.
+
+// Parent class is sealed
+public sealed class Shape permits Circle, Square, Rectangle { }
+
+// Only these 3 classes can extend Shape
+final class Circle extends Shape { }
+final class Square extends Shape { }
+final class Rectangle extends Shape { }
+
+
+👉 Rules:
+
+A class that extends a sealed class must be declared as final, sealed, or non-sealed.
+
+final → no further extension.
+
+sealed → continue restricting.
+
+non-sealed → free for anyone to extend.
+
+
+
+
+                      Pattern Matching for switch
+
+🔹 Before Java 21
+Problem:
+
+Traditional switch only worked with primitives, enums, and Strings.
+
+If you wanted to handle objects of different types, you had to use instanceof + casting, often inside if-else.
+
+Example: Handling shapes before Java 21
+
+class Shape {}
+class Circle extends Shape { int radius; Circle(int r){radius=r;} }
+class Rectangle extends Shape { int length, width; Rectangle(int l,int w){length=l;width=w;} }
+
+static void printShape(Shape shape) {
+    if (shape instanceof Circle) {
+        Circle c = (Circle) shape;  // explicit cast
+        System.out.println("Circle with radius: " + c.radius);
+    } else if (shape instanceof Rectangle) {
+        Rectangle r = (Rectangle) shape;
+        System.out.println("Rectangle: " + r.length + "x" + r.width);
+    } else {
+        System.out.println("Unknown shape");
+    }
+}
+
+
+Example: Handling shapes after Java 21
+
+sealed class Shape permits Circle, Rectangle {}
+final class Circle extends Shape { int radius; Circle(int r){radius=r;} }
+final class Rectangle extends Shape { int length, width; Rectangle(int l,int w){length=l;width=w;} }
+
+static void printShape(Shape shape) {
+    switch (shape) {
+        case Circle c -> System.out.println("Circle with radius: " + c.radius);
+        case Rectangle r -> System.out.println("Rectangle: " + r.length + "x" + r.width);
+        default -> System.out.println("Unknown shape");
+    }
+}

@@ -1,0 +1,93 @@
+✅ 1. What methods have you used in the Executors framework? (short + clean)
+
+“I have mainly used:
+
+Executors.newFixedThreadPool(n) for creating a pool with a fixed number of threads
+
+Executors.newCachedThreadPool() for elastic thread creation
+
+Executors.newSingleThreadExecutor() when tasks must run sequentially
+
+submit() to submit tasks and get a Future
+
+shutdown() to gracefully stop the pool
+These are the most commonly used methods in my projects.”
+
+✅ 2. What is asynchronous programming? Why can’t we achieve it using just Executors?
+⭐ Short definition
+
+“Asynchronous programming means executing tasks without blocking the main thread, allowing multiple tasks to progress independently.”
+
+⭐ Why Executors alone are not enough
+
+“Executors only give us a thread pool, but they don’t give higher-level features like:
+
+chaining async tasks
+
+callbacks when a task finishes
+
+combining results from multiple async tasks
+
+clean exception propagation
+
+With ExecutorService, we must manually manage Future, block using get(), and manually coordinate multiple async operations.
+CompletableFuture solves all these limitations.”
+
+✅ 3. What is CompletableFuture? Why do we use it?
+⭐ Short definition
+
+“CompletableFuture is a higher-level abstraction over ExecutorService that supports non-blocking asynchronous programming with callbacks, chaining of tasks, and combining multiple async results.”
+
+⭐ Interview-friendly explanation
+
+“Unlike a normal Future, CompletableFuture doesn’t require get() to block the thread.
+We can attach callbacks (thenApply, thenAccept, thenCombine) that run automatically when the async task completes.”
+
+⭐ 4. What annotations or methods did you use in async programming?
+✔ If working in Spring Boot:
+
+“In Spring I used:
+
+@Async to run a method asynchronously
+
+@EnableAsync to enable async support
+
+And for async programming:
+
+CompletableFuture.supplyAsync()
+
+thenApply() to transform results
+
+thenCombine() to combine parallel tasks
+
+exceptionally() for error handling
+
+allOf() when I had to wait for multiple async operations.”
+
+✔ If working without Spring:
+
+“I used:
+
+CompletableFuture.runAsync() for void async tasks
+
+CompletableFuture.supplyAsync() for tasks returning values
+
+thenApply, thenAccept, thenCompose for chaining
+
+thenCombine to merge two independent async tasks
+
+exceptionally for exception handling
+
+CompletableFuture.allOf() when I needed to wait for multiple calls.”
+
+🎯 Super Polished “One-Shot Interview Answer”
+
+You can say this if they ask everything in one go:
+
+“I have used Executors mainly with newFixedThreadPool(), newCachedThreadPool(), and submit() for background execution.
+
+Asynchronous programming means running tasks without blocking the main thread. Executors give threads, but they don’t give high-level async features like non-blocking callbacks, chaining tasks, or combining multiple async results.
+
+That’s why we use CompletableFuture. It provides runAsync, supplyAsync, thenApply, thenCompose, thenCombine, and allOf for building non-blocking async pipelines.
+
+In Spring Boot, I also used @Async and @EnableAsync for asynchronous method execution.”

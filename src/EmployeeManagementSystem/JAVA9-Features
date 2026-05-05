@@ -1,0 +1,152 @@
+✅ Java 9 Features
+1. JShell (REPL – Read-Eval-Print Loop)
+
+A tool to try Java code snippets quickly without creating classes or main() method.
+
+Very useful for learning, testing, prototyping.
+
+Example:
+
+jshell> int x = 5
+x ==> 5
+
+jshell> x + 10
+$2 ==> 15
+
+
+3. Private Methods in Interfaces
+
+Java 8 gave us default & static methods.
+
+Java 9 allows private methods in interfaces → helps in reusing code inside default/static methods.
+
+Example:
+
+interface Vehicle {
+    default void start() {
+        log("Starting...");
+    }
+    private void log(String msg) { // new in Java 9
+        System.out.println(msg);
+    }
+}
+
+4. Factory Methods for Collections
+
+New List.of(), Set.of(), Map.of() methods to easily create immutable collections.
+
+Example:
+
+List<String> names = List.of("Ajay", "Sam", "Raj");
+Set<Integer> nums = Set.of(1,2,3);
+Map<Integer,String> bikes = Map.of(1,"TVS", 2,"Honda");
+
+5. Stream API Enhancements
+
+Java 9 added new methods to Stream:
+
+takeWhile() → takes elements till condition fails
+
+dropWhile() → skips elements till condition fails
+
+ofNullable() → handles null safely
+
+iterate() (enhanced) → allows condition inside
+
+Example:
+
+Stream.of(1,2,3,4,5,6)
+      .takeWhile(n -> n < 4) // [1,2,3]
+      .forEach(System.out::println);
+
+6. Optional Enhancements
+
+New methods:
+
+ifPresentOrElse()
+
+or()
+
+stream() (turn Optional into Stream).
+
+Example:
+
+Optional<String> opt = Optional.of("Ajay");
+
+opt.ifPresentOrElse(
+    System.out::println,
+    () -> System.out.println("Empty"));
+
+7. Try-With-Resources Improvement
+
+Java 7 introduced try-with-resources.
+
+Java 9 improved it → you can use effectively final variables (no need to redeclare inside try).
+
+Example:
+
+BufferedReader br = new BufferedReader(new FileReader("test.txt"));
+try (br) { // directly use
+    System.out.println(br.readLine());
+}
+
+
+
+
+
+Private-methods
+
+interface OnlinePayment {
+    default void payByCreditCard(double amount) {
+        validate(amount);
+        System.out.println("Paying " + amount + " using Credit Card");
+    }
+
+    default void payByDebitCard(double amount) {
+        validate(amount);
+        System.out.println("Paying " + amount + " using Debit Card");
+    }
+
+    default void payByUPI(double amount) {
+        validate(amount);
+        System.out.println("Paying " + amount + " using UPI");
+    }
+
+    // Java 8 problem: "validate(amount)" logic repeats in every method!
+    void validate(double amount); // <- you are forced to keep it public
+
+
+
+    // ✅ Private helper method (hidden from user)
+        private void validate(double amount) {
+            if (amount <= 0) {
+                throw new IllegalArgumentException("Invalid amount: " + amount);
+            }
+        }
+}
+
+
+
+
+
+Try-With resource
+
+public static void readFileJava7() throws IOException {
+    // resource declared inside try
+    try (BufferedReader br = new BufferedReader(new FileReader("test.txt"))) {
+        System.out.println(br.readLine());
+    }
+}
+
+
+
+
+
+
+public static void readFileJava9() throws IOException {
+    BufferedReader br = new BufferedReader(new FileReader("test.txt")); // declared outside
+
+    try (br) {   // ✅ directly put variable, no need to redeclare
+        System.out.println(br.readLine());
+    }
+}

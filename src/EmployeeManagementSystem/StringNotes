@@ -1,0 +1,22 @@
+✅ 18. Why is String immutable?
+
+String is immutable because:
+
+Security
+Strings store passwords, URLs, file paths.
+If they were mutable, someone could change these values in memory.
+
+String Pool optimization
+The JVM reuses String objects.
+If Strings were mutable, changing one would break others using the same pooled value.
+
+Thread-safety
+Immutable Strings are automatically thread-safe—no synchronization needed.
+
+HashCode caching
+A String’s hashCode is cached for fast performance in HashMap/HashSet.
+If the value changed, hash-based collections would break.
+
+One-liner:
+
+“String is immutable to support security, caching, string pool reuse, and thread safety.”

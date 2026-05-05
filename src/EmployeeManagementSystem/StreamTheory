@@ -1,0 +1,17 @@
+
+“A Stream in Java is a sequence of elements from a data source (like a collection)
+ that supports functional-style operations such as filter, map, reduce.
+ Streams make data processing easier, more readable, and support parallel execution.”
+
+
+ 🔹 Why Streams Were Introduced?
+
+ Before Java 8:
+
+ If you wanted to filter, sort, or process data in a collection, you’d use loops and iterators (verbose, error-prone).
+
+ With Streams (Java 8):
+
+ You can process data with less code and in a declarative style (what to do, not how to do it).
+
+ Supports parallel processing easily (parallelStream()), improving performance on large datasets.
